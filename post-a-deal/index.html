@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
 <a class="btn ghost" href="https://app.buybap.com/#demo" data-ev="try_demo">Try the demo</a><a class="btn" href="https://app.buybap.com/" data-ev="open_app">Open BAP</a></nav></div></header>
 <main><div class="wrap hero"><h1>Post your deal to BAP cash buyers</h1>
 <p>Wholesalers and investors: list a property you have under contract or own, free. BAP shows approved deals to cash buyers in its Deals tab with your contact info, so buyers reach you directly.</p></div>
-<section><div class="wrap"><form onsubmit="return postDeal(this)"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<section><div class="wrap"><form onsubmit="postDeal(this);return false"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Property address<input name="address" autocomplete="street-address" required></label>
 <div class="two"><label>City<input name="city" required></label><label>ZIP<input name="zip" inputmode="numeric" maxlength="5"></label></div>
 <div class="two"><label>State<input name="state" maxlength="2" required></label><label>Asking price<input name="price" type="number" min="0" step="100"></label></div>
