@@ -43,7 +43,7 @@ th{position:sticky;top:0;background:var(--soft);z-index:1} #got{display:none}
 <div class="stats"><div class="stat"><b id="fc">724</b><span>foreclosure auctions</span></div><div class="stat"><b id="tax">158</b><span>tax sales</span></div><div class="stat"><b id="own">333</b><span>with owner names</span></div></div>
 <div class="chips" id="chips"></div></div>
 <section class="soft"><div class="wrap"><div id="ask"><h2>Get the free list</h2>
-<form onsubmit="return getList(this)"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form onsubmit="getList(this);return false"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="two"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Name (optional)<input name="name" autocomplete="name"></label></div>
 <label>I'm a<select name="role"><option value="investor">Investor</option><option value="wholesaler">Wholesaler</option><option value="agent">Agent</option><option value="other">Other</option></select></label>
 <button class="btn" type="submit">Show me the list</button><p class="msg" role="status"></p>
