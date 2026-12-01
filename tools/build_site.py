@@ -246,7 +246,7 @@ def demo_btns(utm="hero"):
 
 # ---------------------------------------------------------------- pricing
 
-DIAL_LIMITS = {"starter": 150, "pro": 300, "team": 750}  # not tracked in site_stats() yet; keep in sync with the plan limits in Stripe/app
+DIAL_LIMITS = {"starter": 150, "pro": 300, "team": 750, "scale": 750}  # not tracked in site_stats() yet; keep in sync with the plan limits in Stripe/app
 
 def plan_blurb(p, v):
     bits = [f"<b>Unlimited BAP leads</b>" + (f" for {p['seats']} users" if p["seats"] > 1 else ""),
