@@ -1,0 +1,144 @@
+{
+ "_note": "BAP news posts: open on a verified, dated money headline or news event, then turn to real BAP data. Rules: every news fact needs a source in 'sources' (outlet, date, link) and must match it. No implied celebrity endorsement. Disaster posts are about homes and investors, never about victims. Deal examples never show a street address or owner name. 'data_asof' is the day the BAP numbers were pulled. Posts with \"status\": \"draft\" are not built.",
+ "posts": [
+  {
+   "slug": "norfolk-thanksgiving-flood-hampton-roads-investors",
+   "status": "live",
+   "title": "Norfolk's Thanksgiving flood: what Hampton Roads investors should know",
+   "desc": "The Nov. 26 nor'easter flooded Norfolk streets and brought emergencies to New Jersey and New York. What flood risk means for distressed-property deals, and what BAP tracks in Hampton Roads.",
+   "published": "2026-12-02",
+   "data_asof": "2026-12-02",
+   "topic": "Storm and flood news",
+   "intro": "On Thanksgiving Day, Nov. 26, 2026, a nor'easter pushed waist-high water into parts of Norfolk, Virginia, where crews made at least 39 water rescues and people paddled kayaks down Hampton Boulevard. New Jersey declared a statewide emergency, and New York declared one for New York City, Long Island and Westchester. For anyone who buys houses in coastal markets, it was a reminder that flood risk is part of every deal.",
+   "sections": [
+    {"h": "What happened", "ul": [
+      "Norfolk: waist-high floodwater led to at least 39 water rescues, according to Weather.com, and heavy rain flooded streets around Hampton Boulevard, CBS News reported.",
+      "Hampton Roads travel: the Chesapeake Bay Bridge-Tunnel closed for several hours Thursday morning because of high winds.",
+      "New Jersey: Gov. Mikie Sherrill declared a state of emergency for all 21 counties. Some low-lying Atlantic City neighborhoods had 2 to 3 feet of water, and Avalon saw some of the worst flooding in its history.",
+      "New York: Gov. Kathy Hochul declared an emergency for New York City, Nassau, Suffolk and Westchester counties. The Macy's Thanksgiving Day Parade was postponed to Saturday, the first weather postponement in its history.",
+      "Power: outages peaked around 961,000 customers Thursday evening, a count that also includes a separate Midwest snowstorm."
+    ]},
+    {"h": "Why flood risk changes the math on a deal", "p": [
+      "Water damage is one of the most expensive surprises in a rehab, and flood history follows a house when you sell it. Buyers, lenders and insurers all ask about it.",
+      "In Virginia, sellers have had to disclose since Jan. 1, 2022 if they know a home is a repetitive risk loss property, meaning the National Flood Insurance Program paid two or more claims of more than $1,000 on it within any rolling 10-year period."
+    ], "ul": [
+      "Look up the flood zone on FEMA's Flood Map Service Center before you make an offer.",
+      "Ask the owner directly whether water has ever come into the house, and when.",
+      "Get a flood insurance quote early. It can change what a buyer or renter will pay.",
+      "Budget for what water damages first: drywall, flooring, electrical, HVAC and mold.",
+      "Pull the permit history so you know what was repaired, and whether it was done with permits."
+    ]},
+    {"h": "Approach owners with care", "p": [
+      "Some owners are dealing with real damage right now. Lead with information and a fair offer, not pressure, and give people time to decide. Rules on contracting and soliciting after a declared emergency vary by state and city, so check yours before you call, text or mail."
+    ]}
+   ],
+   "stats_title": "What BAP tracks in Hampton Roads",
+   "stats": [
+    {"n": "17,702", "label": "Norfolk properties in BAP"},
+    {"n": "7,737", "label": "tax-delinquent properties in Norfolk, Virginia Beach and Newport News"},
+    {"n": "$2,034", "label": "median back-tax balance on those lists"}
+   ],
+   "deals_title": "Three Norfolk leads from BAP",
+   "deals_note": "Real records from city tax lists, without street addresses or owner names. Members see the full record, owner and mailing address in the app. Being on a delinquent list doesn't mean an owner wants to sell, and these homes are not known to have flooded.",
+   "deals": [
+    {"where": "Norfolk, ZIP 23517", "facts": ["Single-family, built 1949", "City assessment $157,500", "Last sold in 1979", "About $2,126 owed on the delinquent tax list", "BAP estimates about 99% equity"]},
+    {"where": "Norfolk, ZIP 23504", "facts": ["Single-family, built 1919", "City assessment $163,900", "Last sold in 2010", "About $564 owed on the delinquent tax list", "BAP estimates about 97% equity"]},
+    {"where": "Norfolk, ZIP 23509", "facts": ["Single-family, built 1940", "City assessment $327,900", "Last sold in 2024", "About $8,805 owed on the delinquent tax list", "BAP estimates about 64% equity"]}
+   ],
+   "counties": ["norfolk-va", "virginia-beach-va", "new-york-county-ny", "kings-county-ny", "queens-county-ny"],
+   "tools": ["distressed-property-leads", "skip-tracing", "direct-mail"],
+   "sources": [
+    {"name": "Weather.com: Thanksgiving storm leaves damage along the East Coast", "date": "2026-11-26", "url": "https://weather.com/2026/11/26/news/weather/east-coast-thanksgiving-storm-flooding-winds"},
+    {"name": "CBS News: Powerful Thanksgiving storm brings flooding, power outages to Northeast, Midwest", "date": "2026-11-27", "url": "https://www.cbsnews.com/news/thanksgiving-day-storm-northeast-midwest-flooding-power-outages/"},
+    {"name": "Virginia Realtors: New flood disclosure in effect January 1, 2022", "date": "2022-01-06", "url": "https://virginiarealtors.org/2022/01/06/new-flood-disclosure-in-effect-january-1-2022"}
+   ]
+  },
+  {
+   "slug": "southern-california-storm-december-2026-los-angeles-investors",
+   "status": "live",
+   "title": "Southern California's December storm: what LA investors should watch",
+   "desc": "Nearly 10 inches of rain hit Ventura and Los Angeles counties Dec. 1 and 2. How the storm touches LA real estate deals, and the code cases BAP tracks in the San Fernando Valley.",
+   "published": "2026-12-02",
+   "data_asof": "2026-12-02",
+   "topic": "Storm and flood news",
+   "intro": "A powerful storm soaked Southern California on Tuesday, Dec. 1, 2026, and eased the next morning. Thousand Oaks picked up nearly 10 inches of rain in 24 hours, downtown Los Angeles logged 3.81 inches in 48 hours, more than its average for all of December, and parts of the San Fernando Valley topped 7 inches. Here is what it means if you buy or wholesale houses in LA.",
+   "sections": [
+    {"h": "What happened", "ul": [
+      "Ventura County took the worst damage as streams and small rivers overflowed, before the heaviest rain moved into Los Angeles County.",
+      "Evacuation orders went out near the Santa Fe Dam in Irwindale and along the San Gabriel River. Mayor Karen Bass said orders covered about 217 properties in Los Angeles until Wednesday morning.",
+      "The National Weather Service reported debris flows in burn scars from the 2025 Eaton and Palisades fires, in southeastern Ventura and western Los Angeles counties.",
+      "Roads washed out in Tarzana and Encino, and parts of Pacific Coast Highway, Topanga Canyon and Malibu Canyon closed.",
+      "Forecasters said rain totals in some areas could rival a 50- to 100-year event."
+    ]},
+    {"h": "What it means for deals", "p": [
+      "Hillside and burn-scar neighborhoods carry a risk that doesn't show up in a listing photo: mud and debris moving downhill in heavy rain. On any property near a slope or a recent fire, look at drainage, retaining walls and what sits uphill before you price the rehab."
+    ], "ul": [
+      "Ask whether water or mud has ever come onto the lot or into the house.",
+      "Check the permit and code history. Unpermitted additions and old violations get harder to clear after a storm.",
+      "Ask early what insurance will cost. In parts of California it has become harder to find.",
+      "Build extra time into your schedule. Inspectors, contractors and roofers get booked up after a storm."
+    ]},
+    {"h": "Approach owners with care", "p": [
+      "Some owners are cleaning up right now. Lead with information and a fair offer, not pressure. California and many cities have rules on contracting and soliciting after a declared emergency, so check them before you reach out."
+    ]},
+    {"h": "Why a code case is a lead", "p": [
+      "A code enforcement case means the city has cited a property and the owner has to fix it, often with deadlines and fees. Some owners would rather sell than take on the repairs, which is why investors watch these cases. The cases below were on file before the storm; they are not storm damage reports."
+    ]}
+   ],
+   "stats_title": "What BAP tracks in Los Angeles",
+   "stats": [
+    {"n": "10,063", "label": "Los Angeles County properties in BAP"},
+    {"n": "4,448", "label": "City of Los Angeles code enforcement cases"},
+    {"n": "1,563", "label": "of those cases in the San Fernando Valley"}
+   ],
+   "counties": ["los-angeles-county-ca"],
+   "tools": ["distressed-property-leads", "driving-for-dollars", "ai-deal-analysis"],
+   "sources": [
+    {"name": "Claims Journal (Bloomberg): California storm eases after triggering deadly flooding", "date": "2026-12-02", "url": "https://www.claimsjournal.com/news/national/2026/12/02/341626.htm"}
+   ]
+  },
+  {
+   "slug": "elon-musk-nvidia-billion-dollar-swings-dallas-real-estate-leads",
+   "status": "live",
+   "title": "Elon money vs. Main Street money: November's billion-dollar swings and three Dallas leads",
+   "desc": "Elon Musk's fortune moved tens of billions in a day and Nvidia beat forecasts yet fell. Here is what real money looks like on a Dallas house with back taxes.",
+   "published": "2026-12-02",
+   "data_asof": "2026-12-02",
+   "topic": "Money headlines",
+   "intro": "November 2026 was a wild month for big money. Elon Musk's estimated fortune fell about $80 billion in the tech selloff after the midterm elections, Forbes reported on Nov. 5, then rose $39.7 billion in a single session late in the month, according to the Bloomberg Billionaires Index. Nvidia reported $115.8 billion in quarterly revenue, about $7 billion more than Wall Street expected, and its stock still closed down 2.9% the next day.",
+   "sections": [
+    {"h": "The money headlines", "ul": [
+      "Elon Musk: down about $80 billion as Tesla fell 11.5% and SpaceX shares dropped 8% in the post-midterm tech rout (Forbes, Nov. 5).",
+      "Elon Musk again: up $39.7 billion in one session to about $859 billion as Tesla closed at $400 and SpaceX rose 4.83% (Bloomberg Billionaires Index, reported Nov. 28).",
+      "Nvidia: a week after founder Jensen Huang stepped down as CEO and CFO Colette Kress became interim CEO, the company beat revenue forecasts by about $7 billion, guided to $130 billion next quarter, and closed down 2.9% on Nov. 18."
+    ]},
+    {"h": "Why small investors should care", "p": [
+      "Nobody reading this controls a stock that drops on good news. A house is different. The numbers are smaller, they sit on public record, and you can do something about them: talk to the owner, solve a problem and agree on a price.",
+      "Distressed properties are where that shows up most clearly. When an owner falls years behind on taxes on a house they've held for decades, the gap between what's owed and what the house is worth is right there in the county's numbers."
+    ]},
+    {"h": "How to work a lead like this", "ul": [
+      "Confirm the balance with the county tax office. Lists lag, and some owners are already on payment plans.",
+      "Find the owner. Skip tracing adds phones and emails where available.",
+      "Run the numbers: comps, repairs and your exit, before you talk price.",
+      "Make a fair offer, and be straight that paying the taxes or setting up a payment plan are options too. Owners remember who treated them well."
+    ]}
+   ],
+   "deals_title": "Three Dallas County leads from BAP",
+   "deals_note": "Real records from the county's delinquent tax list, without street addresses or owner names. Members see the full record, owner and mailing address in the app. Being on a delinquent list doesn't mean an owner wants to sell.",
+   "deals": [
+    {"where": "Dallas, ZIP 75241", "facts": ["3 bed, 1 bath, 1,082 sq ft, built 1962", "Appraised at $191,660", "Last sold in 1965", "About $34,171 owed on the delinquent tax list", "BAP estimates about 82% equity"]},
+    {"where": "Dallas, ZIP 75216", "facts": ["3 bed, 1 bath, 1,032 sq ft, built 1954", "Appraised at $149,640", "Last sold in 1964", "About $50,121 owed on the delinquent tax list", "BAP estimates about 67% equity"]},
+    {"where": "Hutchins, ZIP 75141", "facts": ["3 bed, 1 bath, 1,068 sq ft, built 1960", "Appraised at $197,050", "Last sold in 1992", "About $56,297 owed on the delinquent tax list", "BAP estimates about 71% equity"]}
+   ],
+   "footnote": "BAP has no connection to Elon Musk, Tesla, SpaceX or Nvidia. Nothing here is investment advice.",
+   "counties": ["dallas-county-tx"],
+   "tools": ["distressed-property-leads", "skip-tracing", "ai-deal-analysis"],
+   "sources": [
+    {"name": "Forbes: Elon Musk is biggest billionaire loser in midterm tech rout", "date": "2026-11-05", "url": "https://www.forbes.com/sites/antoniopequenoiv/2026/11/05/elon-musks-fortune-drops-80-billion-amid-tech-stock-rout/"},
+    {"name": "Wisevoter (Bloomberg Billionaires Index figures): Musk's net worth jumps $39.7 billion in a day", "date": "2026-11-28", "url": "https://wisevoter.com/world/2026/11/28/musk-net-worth-rises-39-7-billion-spacex-tesla"},
+    {"name": "Yahoo Finance: Nvidia earnings updates and commentary, November 2026", "date": "2026-11-18", "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-earnings-live-updates-commentary-213634774.html"},
+    {"name": "TechCrunch: Nvidia's Jensen Huang resigns, chipmaker names CFO Colette Kress as interim CEO", "date": "2026-11-12", "url": "https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/amp"}
+   ]
+  }
+ ]
+}

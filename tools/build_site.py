@@ -227,7 +227,7 @@ def header_html():
 def footer_html():
     return ('<footer><div class="wrap"><span>© 2026 Apex Care Solutions VA LLC dba BAP</span>'
             f'<a href="{APP}/terms/">Terms</a><a href="{APP}/privacy/">Privacy</a><a href="{APP}/refunds/">Refunds</a>'
-            '<a href="/features/">Features</a><a href="/leads/">Leads by county</a><a href="/guides/">Guides</a>'
+            '<a href="/features/">Features</a><a href="/leads/">Leads by county</a><a href="/guides/">Guides</a><a href="/news/">News</a>'
             f'<a href="{BOOK_A_CALL}" target="_blank" rel="noopener">Book a call</a>'
             '<a href="mailto:support@buybap.com">support@buybap.com</a><span>469-224-1122</span>'
             '<span>5245 Cleveland St, Ste 204, Virginia Beach, VA 23462</span></div>'
@@ -357,6 +357,85 @@ def guide_pages(feat, rows):
                  "/guides/", f'<div class="wrap hero"><h1>Real estate investing guides</h1><p>Plain-English how-tos on finding distressed properties, reaching owners and running the numbers.</p></div>'
                  f'<section class="soft"><div class="wrap"><div class="grid">{cards}</div></div></section>', [bc_ld])
     return pages, index, data
+
+
+def news_pages(feat, rows):
+    """News posts: each opens on a dated, sourced money headline or news event and turns to real BAP data.
+    Content lives in data/news.json; posts marked "draft" are skipped. County links are only drawn for county pages that built."""
+    data = [n for n in json.loads((ROOT / "data" / "news.json").read_text(encoding="utf-8"))["posts"] if n.get("status") != "draft"]
+    data.sort(key=lambda n: n["published"], reverse=True)
+    tools = {t["slug"]: t for g in feat["groups"] for t in g["tools"] if t.get("slug")}
+    built = {r["slug"]: r for r in rows}
+    pages = {}
+    for n in data:
+        for need in ("slug", "title", "desc", "published", "intro", "sources"):
+            if not n.get(need):
+                die(f"news.json: {n.get('slug', '?')} is missing {need}")
+        for s in n["sources"]:
+            if not str(s.get("url", "")).startswith("https://"):
+                die(f"news.json: source without an https link in {n['slug']}")
+        secs = []
+        for s in n.get("sections", []):
+            inner = "".join(f"<p>{esc(x)}</p>" for x in s.get("p", []))
+            if s.get("ul"):
+                inner += "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in s["ul"]) + "</ul>"
+            secs.append(f"<h2>{esc(s['h'])}</h2>{inner}")
+        asof = fmt_date(n.get("data_asof") or n["published"])
+        stats_html = ""
+        if n.get("stats"):
+            cards = "".join(f'<div class="stat"><b>{esc(x["n"])}</b><span>{esc(x["label"])}</span></div>' for x in n["stats"])
+            stats_html = (f'<section class="soft"><div class="wrap"><h2>{esc(n.get("stats_title", "What BAP tracks"))}</h2>'
+                          f'<div class="stats">{cards}</div><p class="small" style="margin-top:12px">BAP data as of {asof}.</p></div></section>')
+        deals_html = ""
+        if n.get("deals"):
+            cards = "".join(f'<div class="card"><h3>{esc(d["where"])}</h3><ul>' + "".join(f"<li>{esc(f)}</li>" for f in d["facts"]) + "</ul></div>"
+                            for d in n["deals"])
+            deals_html = (f'<section><div class="wrap"><h2>{esc(n.get("deals_title", "Leads from BAP"))}</h2><div class="grid">{cards}</div>'
+                          f'<p class="small" style="margin-top:12px">{esc(n.get("deals_note", ""))} BAP data as of {asof}; equity figures are estimates.</p></div></section>')
+        rel = []
+        for sl in n.get("tools", []):
+            if sl not in tools:
+                die(f"news.json: unknown tool slug {sl!r} in {n['slug']}")
+            rel.append(f'<a href="/features/{sl}/">{esc(tools[sl]["detail"]["h1"])}</a>')
+        for c in n.get("counties", []):
+            if c in built:
+                rel.append(f'<a href="/leads/{c}/">{esc(built[c]["name"])} leads</a>')
+        rel.append('<a href="/leads/">Leads by county</a>')
+        src = "".join(f'<li><a href="{esc(s["url"], quote=True)}" rel="noopener" target="_blank">{esc(s["name"])}</a>, {esc(fmt_date(s["date"]))}</li>'
+                      for s in n["sources"])
+        foot = f'<p class="small">{esc(n["footnote"])}</p>' if n.get("footnote") else ""
+        path = f"/news/{n['slug']}/"
+        bc_ld, bc_html = crumbs([("Home", "/"), ("News", "/news/"), (n["title"], path)])
+        art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": n["title"], "description": n["desc"],
+               "datePublished": n["published"], "dateModified": n.get("updated", n["published"]),
+               "author": {"@type": "Organization", "name": "BAP"},
+               "publisher": {"@type": "Organization", "name": "BAP", "logo": {"@type": "ImageObject", "url": SITE + "/icon-192.png"}},
+               "mainEntityOfPage": SITE + path, "image": SITE + "/og-image.png",
+               "citation": [s["url"] for s in n["sources"]]}
+        utm = f"{APP}/?utm_source=seo&utm_medium=organic&utm_campaign=news&utm_content={n['slug']}"
+        kicker = f'<p class="small" style="margin:0 0 6px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
+        body = (f'<div class="wrap hero">{bc_html}{kicker}<h1>{esc(n["title"])}</h1><p>{esc(n["intro"])}</p></div>'
+                f'<section><div class="wrap" style="max-width:760px"><div class="prose">{"".join(secs)}</div></div></section>'
+                f'{stats_html}{deals_html}'
+                f'<section><div class="wrap" style="max-width:760px"><div class="row"><a class="btn" href="{utm}#demo" data-ev="try_demo">See leads like these in the free demo</a></div>'
+                f'<h2 style="margin-top:28px">Sources</h2><ul class="small">{src}</ul>{foot}'
+                f'<p class="small">General information, not legal, tax or financial advice. Rules vary by state; check yours.</p></div></section>'
+                f'<section class="soft"><div class="wrap"><h2>Related</h2><div class="ql">{"".join(rel)}</div></div></section>')
+        pages[n["slug"]] = page(f'{n["title"]} · BAP', n["desc"], path, body, [bc_ld, art])
+    cards = "".join(f'<div class="card"><p class="small" style="margin:0 0 4px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
+                    f'<h3><a href="/news/{n["slug"]}/" style="text-decoration:none">{esc(n["title"])}</a></h3><p>{esc(n["desc"])}</p></div>' for n in data)
+    bc_ld, _ = crumbs([("Home", "/"), ("News", "/news/")])
+    index = page("Real estate investing news · BAP", "Money headlines and storms, turned into what they mean for distressed-property investors, with real BAP data.",
+                 "/news/", '<div class="wrap hero"><h1>Real estate investing news</h1><p>The money headlines and events people are talking about, '
+                 'and what they mean for buying distressed property, with real numbers from BAP.</p></div>'
+                 f'<section class="soft"><div class="wrap"><div class="grid">{cards}</div><p class="small" style="margin-top:14px">'
+                 '<a href="/news/feed.xml">RSS feed</a> · <a href="/guides/">How-to guides</a></p></div></section>', [bc_ld])
+    items = "".join(f"<item><title>{esc(n['title'])}</title><link>{SITE}/news/{n['slug']}/</link><guid>{SITE}/news/{n['slug']}/</guid>"
+                    f"<pubDate>{datetime.fromisoformat(n['published']).strftime('%a, %d %b %Y 12:00:00 +0000')}</pubDate>"
+                    f"<description>{esc(n['desc'])}</description></item>\n" for n in data)
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>BAP news</title>'
+            f"<link>{SITE}/news/</link><description>Real estate investing news with real BAP data.</description>\n{items}</channel></rss>\n")
+    return pages, index, feed, data
 
 
 def get_page():
@@ -749,12 +828,20 @@ def main():
     for slug, htm in gpages.items():
         write(f"guides/{slug}/index.html", htm)
     write("guides/index.html", gindex)
+    npages, nindex, nfeed, ndata = news_pages(feat, rows)
+    for slug, htm in npages.items():
+        write(f"news/{slug}/index.html", htm)
+    write("news/index.html", nindex)
+    write("news/feed.xml", nfeed)
     tpages, tslugs = tool_pages(feat, v)
     for slug, htm in tpages.items():
         write(f"features/{slug}/index.html", htm)
-    static = ["/features/", "/guides/"] + [f"/guides/{g['slug']}/" for g in gdata] + [f"/features/{s}/" for s in tslugs] + ["/" + p.replace("index.html", "") for p in static_pages if p != "404.html"]
+    news_dates = {f"/news/{n['slug']}/": n.get("updated", n["published"]) for n in ndata}
+    if ndata:
+        news_dates["/news/"] = max(news_dates.values())
+    static = ["/features/", "/guides/"] + list(news_dates) + [f"/guides/{g['slug']}/" for g in gdata] + [f"/features/{s}/" for s in tslugs] + ["/" + p.replace("index.html", "") for p in static_pages if p != "404.html"]
     urls = generated + static
-    lm = lambda u: f"<lastmod>{data_date}</lastmod>" if u in generated else ""
+    lm = lambda u: f"<lastmod>{data_date}</lastmod>" if u in generated else (f"<lastmod>{news_dates[u]}</lastmod>" if u in news_dates else "")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE}{u}</loc>{lm(u)}</url>\n" for u in dict.fromkeys(urls)) + "</urlset>\n")
     sanity(stats, v, rows)
