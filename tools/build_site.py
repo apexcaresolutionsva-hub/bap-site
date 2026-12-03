@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+YOUTUBE = "https://www.youtube.com/@baprei"  # BAP - Real Estate Investor App (checked Dec 3, 2026)
 SITE = "https://www.buybap.com"
 APP = "https://app.buybap.com"
 SB_URL = "https://rpcdrgzcaarggupctede.supabase.co"
@@ -415,6 +416,9 @@ def news_pages(feat, rows):
         utm = f"{APP}/?utm_source=seo&utm_medium=organic&utm_campaign=news&utm_content={n['slug']}"
         first = next((c for c in n.get("counties", []) if c in built), None)
         lt = n.get("link_text")
+        watch = (f'<div class="card" style="margin-top:24px"><h3 style="margin-top:0">Watch BAP on YouTube</h3>'
+                 f'<p>Short how-to videos and training on finding, calling and closing distressed-property deals.</p>'
+                 f'<div class="row"><a class="btn" href="{YOUTUBE}" rel="noopener" target="_blank" data-ev="youtube">Watch on YouTube</a></div></div>')
         inline = (f'<p>Browse <a href="/leads/{first}/">{esc(lt)}</a>, or see <a href="/leads/">distressed property leads by county</a>.</p>'
                   if lt and first else '<p>See <a href="/leads/">distressed property leads by county</a>.</p>')
         kicker = f'<p class="small" style="margin:0 0 6px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
@@ -422,7 +426,7 @@ def news_pages(feat, rows):
                 f'<section><div class="wrap" style="max-width:760px"><div class="prose">{"".join(secs)}</div></div></section>'
                 f'{stats_html}{deals_html}'
                 f'<section><div class="wrap" style="max-width:760px">{inline}<div class="row"><a class="btn" href="{utm}#demo" data-ev="try_demo">See leads like these in the free demo</a></div>'
-                f'<h2 style="margin-top:28px">Sources</h2><ul class="small">{src}</ul>{foot}'
+                f'{watch}<h2 style="margin-top:28px">Sources</h2><ul class="small">{src}</ul>{foot}'
                 f'<p class="small">General information, not legal, tax or financial advice. Rules vary by state; check yours.</p></div></section>'
                 f'<section class="soft"><div class="wrap"><h2>Related</h2><div class="ql">{"".join(rel)}</div></div></section>')
         pages[n["slug"]] = page(f'{n.get("seo_title", n["title"])} · BAP', n["desc"], path, body, [bc_ld, art])
