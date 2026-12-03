@@ -413,15 +413,19 @@ def news_pages(feat, rows):
                "mainEntityOfPage": SITE + path, "image": SITE + "/og-image.png",
                "citation": [s["url"] for s in n["sources"]]}
         utm = f"{APP}/?utm_source=seo&utm_medium=organic&utm_campaign=news&utm_content={n['slug']}"
+        first = next((c for c in n.get("counties", []) if c in built), None)
+        lt = n.get("link_text")
+        inline = (f'<p>Browse <a href="/leads/{first}/">{esc(lt)}</a>, or see <a href="/leads/">distressed property leads by county</a>.</p>'
+                  if lt and first else '<p>See <a href="/leads/">distressed property leads by county</a>.</p>')
         kicker = f'<p class="small" style="margin:0 0 6px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
         body = (f'<div class="wrap hero">{bc_html}{kicker}<h1>{esc(n["title"])}</h1><p>{esc(n["intro"])}</p></div>'
                 f'<section><div class="wrap" style="max-width:760px"><div class="prose">{"".join(secs)}</div></div></section>'
                 f'{stats_html}{deals_html}'
-                f'<section><div class="wrap" style="max-width:760px"><div class="row"><a class="btn" href="{utm}#demo" data-ev="try_demo">See leads like these in the free demo</a></div>'
+                f'<section><div class="wrap" style="max-width:760px">{inline}<div class="row"><a class="btn" href="{utm}#demo" data-ev="try_demo">See leads like these in the free demo</a></div>'
                 f'<h2 style="margin-top:28px">Sources</h2><ul class="small">{src}</ul>{foot}'
                 f'<p class="small">General information, not legal, tax or financial advice. Rules vary by state; check yours.</p></div></section>'
                 f'<section class="soft"><div class="wrap"><h2>Related</h2><div class="ql">{"".join(rel)}</div></div></section>')
-        pages[n["slug"]] = page(f'{n["title"]} · BAP', n["desc"], path, body, [bc_ld, art])
+        pages[n["slug"]] = page(f'{n.get("seo_title", n["title"])} · BAP', n["desc"], path, body, [bc_ld, art])
     cards = "".join(f'<div class="card"><p class="small" style="margin:0 0 4px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
                     f'<h3><a href="/news/{n["slug"]}/" style="text-decoration:none">{esc(n["title"])}</a></h3><p>{esc(n["desc"])}</p></div>' for n in data)
     bc_ld, _ = crumbs([("Home", "/"), ("News", "/news/")])
