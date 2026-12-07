@@ -2,6 +2,102 @@
   "_note": "BAP news posts: open on a verified, dated money headline or news event, then turn to real BAP data. Rules: every news fact needs a source in 'sources' (outlet, date, link) and must match it. No implied celebrity endorsement. Disaster posts are about homes and investors, never about victims. Deal examples never show a street address or owner name. 'data_asof' is the day the BAP numbers were pulled. Posts with \"status\": \"draft\" are not built.",
   "posts": [
     {
+      "slug": "speed-to-lead-distressed-property-leads-fort-worth",
+      "status": "live",
+      "title": "Same list, who calls first? Speed to lead on distressed properties",
+      "seo_title": "Speed to Lead in Real Estate: Same List, Who Calls First? (Dec 2026)",
+      "desc": "Mortgage rates sit at 7.21% and the Fed meets Dec. 8–9. Why speed to lead wins on distressed property lists, plus new Fort Worth code-violation leads.",
+      "published": "2026-12-07",
+      "data_asof": "2026-12-07",
+      "topic": "Money headlines",
+      "intro": "Freddie Mac's weekly survey on Dec. 3, 2026 put the average 30-year fixed mortgage at 7.21%, unchanged from the week before and up from 6.19% a year earlier. The Federal Reserve meets Dec. 8–9, and trade coverage says markets expect another quarter-point hike. Existing-home sales in October ran at their slowest annual pace in more than 16 years.",
+      "sections": [
+        {
+          "h": "",
+          "p": [
+            "For investors, that headline has a practical side. When retail buyers sit out, owners of tired or troubled houses have fewer easy exits. More of them will hear from investors, and many investors are working from the same public records."
+          ]
+        },
+        {
+          "h": "Everyone can pull the same list",
+          "p": [
+            "Code violations, tax-delinquent rolls, probate filings and foreclosure notices are public records. Anyone who knows where to look can find them, and data vendors resell the same rows. The list is not your edge. What you do in the first days after a record appears is.",
+            "An owner who just got a substandard-building notice from the city is deciding what to do now. Repair, sell, ignore it. The first respectful, useful conversation often frames that choice. By the time the tenth postcard arrives, the owner has either solved the problem or stopped opening mail."
+          ]
+        },
+        {
+          "h": "Why speed matters more when rates are high",
+          "ul": [
+            "Fewer retail buyers: with rates above 7%, listing a house that needs work is slower and less certain, so a clean cash option gets a real hearing.",
+            "Carrying costs bite: taxes, insurance and city fines keep running while an owner decides.",
+            "Lists go stale fast: a record that is weeks old has usually been mailed, called and texted by others."
+          ]
+        },
+        {
+          "h": "How to be first without being pushy",
+          "ul": [
+            "Watch filings daily: check new records every day, not once a month.",
+            "Sort before you dial: start with properties stacking several signals, like repeated code cases.",
+            "Follow the rules: scrub numbers against the Do Not Call registry, and don't text or robocall owners without their written consent.",
+            "Lead with help: explain what the notice means and what their options are. A fair offer is one of them, not the only one."
+          ]
+        },
+        {
+          "h": "What BAP tracks in Tarrant County",
+          "p": [
+            "As of Dec. 7, 2026, BAP tracks 27,500 Tarrant County properties, most with code-violation records from Fort Worth, and 43 heading to a tax sale. 617 were added in the last seven days. This week alone, 14 Fort Worth properties picked up a new open substandard-building case."
+          ]
+        }
+      ],
+      "deals_title": "Three Fort Worth leads from BAP",
+      "deals_note": "Pulled from BAP on Dec. 7, 2026. Addresses are in the app.",
+      "equity_estimates": false,
+      "deals": [
+        {
+          "where": "Fort Worth: seven code signals since July",
+          "facts": [
+            "Health hazard, property maintenance, solid waste and substandard building cases. The newest was dated Dec. 3, and the substandard-building case is still open."
+          ]
+        },
+        {
+          "where": "Fort Worth: six signals since January",
+          "facts": [
+            "Property maintenance, solid waste, vehicle and substandard building cases. Newest record Dec. 2, case open."
+          ]
+        },
+        {
+          "where": "Fort Worth: a year of repeat cases",
+          "facts": [
+            "Property maintenance and substandard building cases going back to Dec. 2025. Newest record Dec. 5, case open."
+          ]
+        }
+      ],
+      "footnote": "BAP is a lead tool, not financial or legal advice. Results vary, and no income is promised.",
+      "counties": [
+        "tarrant-county-tx",
+        "dallas-county-tx"
+      ],
+      "link_text": "Tarrant County distressed property leads",
+      "tools": [
+        "distressed-property-leads"
+      ],
+      "related_news": [
+        "elon-musk-nvidia-billion-dollar-swings-dallas-real-estate-leads"
+      ],
+      "sources": [
+        {
+          "name": "Freddie Mac Primary Mortgage Market Survey",
+          "date": "2026-12-03",
+          "url": "https://www.freddiemac.com/pmms"
+        },
+        {
+          "name": "Mortgage Professional America (Fed meeting dates, rate-hike expectations, October home sales)",
+          "date": "2026-12-03",
+          "url": "https://www.mpamag.com/us/mortgage-industry/market-updates/mortgage-rates-hold-at-721-as-fed-decision-looms-next-week/599836"
+        }
+      ]
+    },
+    {
       "slug": "norfolk-thanksgiving-flood-hampton-roads-investors",
       "status": "live",
       "title": "Norfolk flooding and tax-delinquent homes: what Hampton Roads investors should know",

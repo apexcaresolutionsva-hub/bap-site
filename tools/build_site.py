@@ -389,7 +389,7 @@ def news_pages(feat, rows):
             inner = "".join(f"<p>{esc(x)}</p>" for x in s.get("p", []))
             if s.get("ul"):
                 inner += "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in s["ul"]) + "</ul>"
-            secs.append(f"<h2>{esc(s['h'])}</h2>{inner}")
+            secs.append((f"<h2>{esc(s['h'])}</h2>" if s.get("h") else "") + inner)
         asof = fmt_date(n.get("data_asof") or n["published"])
         stats_html = ""
         if n.get("stats"):
@@ -401,7 +401,7 @@ def news_pages(feat, rows):
             cards = "".join(f'<div class="card"><h3>{esc(d["where"])}</h3><ul>' + "".join(f"<li>{esc(f)}</li>" for f in d["facts"]) + "</ul></div>"
                             for d in n["deals"])
             deals_html = (f'<section><div class="wrap"><h2>{esc(n.get("deals_title", "Leads from BAP"))}</h2><div class="grid">{cards}</div>'
-                          f'<p class="small" style="margin-top:12px">{esc(n.get("deals_note", ""))} BAP data as of {asof}; equity figures are estimates.</p></div></section>')
+                          f'<p class="small" style="margin-top:12px">{esc(n.get("deals_note", ""))} BAP data as of {asof}{"; equity figures are estimates" if n.get("equity_estimates", True) else ""}.</p></div></section>')
         rel = []
         for sl in n.get("tools", []):
             if sl not in tools:
@@ -410,6 +410,10 @@ def news_pages(feat, rows):
         for c in n.get("counties", []):
             if c in built:
                 rel.append(f'<a href="/leads/{c}/">{esc(built[c]["name"])} leads</a>')
+        byslug = {x["slug"]: x for x in data}
+        for rs in n.get("related_news", []):
+            if rs in byslug:
+                rel.append(f'<a href="/news/{rs}/">{esc(byslug[rs]["title"])}</a>')
         rel.append('<a href="/leads/">Leads by county</a>')
         src = "".join(f'<li><a href="{esc(s["url"], quote=True)}" rel="noopener" target="_blank">{esc(s["name"])}</a>, {esc(fmt_date(s["date"]))}</li>'
                       for s in n["sources"])
