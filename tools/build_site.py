@@ -170,6 +170,16 @@ LEGAL = ("BAP is real estate software and data. BAP is not a real estate broker,
          "until canceled; see the Terms.")
 
 
+# Google Analytics, skipped for visitors whose browser sends a Global Privacy Control opt-out signal
+# (California and Texas privacy laws treat GPC as an opt-out). The Privacy Policy says so.
+GA_ID = "G-NW1CM3V8C2"
+GA_CORE = ("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+           "if(!navigator.globalPrivacyControl){var g=document.createElement('script');g.async=true;"
+           f"g.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(g);"
+           f"gtag('js',new Date());gtag('config','{GA_ID}');}}")
+GA_SNIPPET = f"<script>{GA_CORE}</script>"
+
+
 def head_tags(title, desc, path=None, jsonld=None, noindex=False):
     """Everything inside <head> except the CSS: title, description, canonical, social cards, icons, theme color, analytics."""
     url = SITE + path if path else None
@@ -193,8 +203,7 @@ def head_tags(title, desc, path=None, jsonld=None, noindex=False):
             '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
             '<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">',
             '<link rel="icon" type="image/png" href="/icon-192.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-            '<script async src="https://www.googletagmanager.com/gtag/js?id=G-NW1CM3V8C2"></script>',
-            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NW1CM3V8C2',{anonymize_ip:true});</script>"]
+            GA_SNIPPET]
     for block in (jsonld or []):
         out.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     return "\n".join(out)
@@ -454,8 +463,7 @@ def get_page():
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>BAP</title><meta name="robots" content="noindex">'
             f'<meta http-equiv="refresh" content="2;url={d}">'
-            '<script async src="https://www.googletagmanager.com/gtag/js?id=G-NW1CM3V8C2"></script>'
-            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NW1CM3V8C2',{anonymize_ip:true});"
+            f"<script>{GA_CORE}"
             f"gtag('event','qr_scan',{{qr_code:'get'}});setTimeout(function(){{location.replace({json.dumps(dest)})}},350);</script>"
             '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1D3557;color:#fff;font:17px system-ui,sans-serif;text-align:center}a{color:#F4A261}</style></head>'
             f'<body><p>Opening BAP…<br><a href="{d}">Tap here if nothing happens</a></p></body></html>')
@@ -554,7 +562,7 @@ def homepage(feat, stats, v):
 <label>Property address<input name="address" autocomplete="street-address"></label>
 <div class="two"><label>City<input name="city"></label><label>ZIP<input name="zip" inputmode="numeric" maxlength="5"></label></div>
 <label>Notes (price, repairs, timeline)<textarea name="notes" rows="3"></textarea></label>
-<label class="check"><input type="checkbox" name="consent" required> I agree that BAP may contact me by phone, text or email about this request. Consent is not a condition of any sale.</label><button class="btn" type="submit">Send to the deal desk</button><p class="msg" role="status"></p></form></div></section>
+<label class="check"><input type="checkbox" name="consent" required> <span>I agree that BAP may contact me by phone, text or email about this request. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase. See our <a href="{APP}/privacy/#sms">Privacy Policy</a> and <a href="{APP}/terms/#sms">Terms</a>.</span></label><button class="btn" type="submit">Send to the deal desk</button><p class="msg" role="status"></p></form></div></section>
 <section class="soft"><div class="wrap"><h2>Questions</h2>
 <details><summary>Is there a free trial?</summary><p>Yes. Pro comes with a 7-day free trial, and the free plan lets you browse BAP's leads and unlock 10 a month. You can also explore the demo at app.buybap.com/#demo without an account.</p></details>
 <details><summary>How many leads do I get?</summary><p>BAP's own leads are unlimited on every paid plan, subject to fair use: county records in {v["states"]} states, updated as each county publishes them. The monthly numbers on each plan are extra on-demand nationwide leads for counties BAP doesn't cover yet.</p></details>

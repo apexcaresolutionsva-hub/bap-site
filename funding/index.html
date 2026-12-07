@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
 <form onsubmit="return submitLead(this,'funding',window.__deal||{})"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="two"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
 <label>Email<input name="email" type="email" autocomplete="email"></label><label>Property address (optional)<input name="address"></label>
-<label class="check"><input type="checkbox" name="consent" required> I agree that BAP may contact me by phone, text or email about this request. Consent is not a condition of any sale.</label><button class="btn" type="submit">Request a lender intro</button><p class="msg" role="status"></p></form></div>
+<label class="check"><input type="checkbox" name="consent" required> <span>I agree that BAP may contact me by phone, text or email about this request. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of any purchase. See our <a href="https://app.buybap.com/privacy/#sms">Privacy Policy</a> and <a href="https://app.buybap.com/terms/#sms">Terms</a>.</span></label><button class="btn" type="submit">Request a lender intro</button><p class="msg" role="status"></p></form></div>
 <p class="small" style="margin-top:20px">Typical market ranges for education only, not a loan offer or financial advice. Lenders set their own terms.</p></div></section></main>
 <script>
 const $=id=>document.getElementById(id), n=v=>Number(String(v||'').replace(/[$,\s]/g,''))||0, m=v=>'$'+Math.round(v).toLocaleString('en-US');
