@@ -159,8 +159,9 @@ section[id]{scroll-margin-top:64px}
 """
 
 FOOT_SCRIPT = """document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event',a.dataset.ev)}catch(e){}}));
-// pass a post's or ad's utm_ tags, and a brand ambassador's code (amb), through to the app so BAP knows who brought each signup
-(function(){try{const u=[...new URLSearchParams(location.search)].filter(([k])=>/^(utm_|amb$|join$)/.test(k));if(!u.length)return;document.querySelectorAll('a[href^="https://app.buybap.com/"]').forEach(l=>{if(/\\/(terms|privacy|refunds)\\//.test(l.href))return;const x=new URL(l.href);u.forEach(([k,v])=>x.searchParams.set(k,v));l.href=x.toString();});}catch(e){}})();"""
+// pass a post's or ad's utm_ tags, a brand ambassador's code (amb) and the outside site that sent the visitor (bref) through to
+// the app so BAP knows who brought each signup. Kept 30 days in this browser, so it survives a few pages and a later visit here.
+(function(){try{let s={};try{s=JSON.parse(localStorage.getItem("bapSrc")||"{}")||{};if(!(Date.now()-s.t<2592e6))s={};}catch(e){s={};}const u=[...new URLSearchParams(location.search)].filter(([k])=>/^(utm_|amb$|join$)/.test(k)).map(([k,v])=>[k,v.slice(0,80)]);if(u.length){s.p=u;s.t=Date.now();}let h="";try{h=new URL(document.referrer).hostname.replace(/^www\\./,"");}catch(e){}if(h&&!/(^|\\.)buybap\\.com$/.test(h)&&!s.r){s.r=h.slice(0,60);s.t=s.t||Date.now();}if(s.t){try{localStorage.setItem("bapSrc",JSON.stringify(s));}catch(e){}}const p=(s.p||[]).slice();if(s.r)p.push(["bref",s.r]);if(!p.length)return;document.querySelectorAll('a[href^="https://app.buybap.com/"]').forEach(l=>{if(/\\/(terms|privacy|refunds)\\//.test(l.href))return;const x=new URL(l.href);p.forEach(([k,v])=>x.searchParams.set(k,v));l.href=x.toString();});}catch(e){}})();"""
 
 LEGAL = ("BAP is real estate software and data. BAP is not a real estate broker, agent, lender, appraiser, law firm or financial advisor, "
          "and nothing on this site or in the app is legal, tax or financial advice. Property and owner data comes from public records and "
