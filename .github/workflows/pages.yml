@@ -32,6 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Build site from live numbers
         run: python tools/build_site.py
+      - name: Check every page is readable in light and dark mode
+        run: node tools/check_contrast.mjs dist tools/build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
