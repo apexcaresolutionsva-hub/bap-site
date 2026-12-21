@@ -2,6 +2,262 @@
   "_note": "BAP news posts: open on a verified, dated money headline or news event, then turn to real BAP data. Rules: every news fact needs a source in 'sources' (outlet, date, link) and must match it. No implied celebrity endorsement. Disaster posts are about homes and investors, never about victims. Deal examples never show a street address or owner name. 'data_asof' is the day the BAP numbers were pulled. Posts with \"status\": \"draft\" are not built.",
   "posts": [
     {
+      "slug": "tax-lien-vs-tax-deed-adams-county-colorado",
+      "status": "live",
+      "title": "Tax lien vs. tax deed: what you're really buying at a tax sale",
+      "seo_title": "Tax Lien vs. Tax Deed: How Property Tax Sales Work by State (2027)",
+      "desc": "Tax lien vs. tax deed, explained: what you buy, how owners redeem, and where each kind of sale is used. Plus new Adams County, Colorado tax lien leads.",
+      "published": "2026-12-21",
+      "data_asof": "2026-12-21",
+      "topic": "Money headlines",
+      "intro": "Mortgage rates eased a little last week. Freddie Mac's survey on Dec. 17, 2026 put the average 30-year fixed rate at 7.15%, down from 7.23% the week before. A year ago it was 6.21%.",
+      "sections": [
+        {
+          "h": "",
+          "p": [
+            "That's still close to a full point higher than a year ago, and it keeps squeezing owners who are already behind. When refinancing costs more, an unpaid property tax bill is harder to fix. Every year those unpaid bills end up at a county tax sale. What an investor buys there depends on the state, and the two words that matter most are lien and deed."
+          ]
+        },
+        {
+          "h": "The short version",
+          "cards": [
+            {
+              "h": "Tax lien sale",
+              "ul": [
+                "You buy: the county's claim for the unpaid taxes, usually as a certificate.",
+                "The owner: keeps the property and can pay you back, with interest set by state law.",
+                "You get the property: rarely, and only after a waiting period and a court or treasurer's process."
+              ]
+            },
+            {
+              "h": "Tax deed sale",
+              "ul": [
+                "You buy: the property itself, through a deed from the county or its sheriff.",
+                "The owner: may get a short window to buy it back in some states, often with a premium.",
+                "You get the property: at the sale or once any buy-back window closes."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "How a tax lien sale works, using Colorado as the example",
+          "p": [
+            "Colorado is a tax lien state, and its rules are a good picture of how lien investing works:"
+          ],
+          "ul": [
+            "The sale: each county treasurer holds a yearly auction of liens for unpaid taxes. The list is published in a local paper for weeks before the sale.",
+            "The rate: the interest is set each September at 9 points above the Federal Reserve Bank of Kansas City's discount rate, rounded to the nearest whole percent.",
+            "Redemption: the owner can pay off the lien at any time, and always owes at least one month's interest.",
+            "The deed: if a lien isn't paid off three years after the sale, the holder can ask the treasurer to auction the property. Boulder County says fewer than half of one percent of its liens ever get that far."
+          ],
+          "p_after": [
+            "So in a lien state, most buyers are lending money at a rate the law sets. They aren't buying houses. Other states that sell liens include Florida, Arizona, Illinois, Iowa, Maryland and New Jersey, and each sets its own rate and waiting period."
+          ]
+        },
+        {
+          "h": "How a tax deed sale is different",
+          "p": [
+            "In a deed state, the county sells the property itself to collect the taxes. California, Michigan, Washington and Pennsylvania are common examples. The winning bid buys the house, and any money left after the taxes and costs may belong to the former owner.",
+            "A few states, such as Texas and Georgia, sell a deed but give the owner a set time afterward to buy it back by paying a premium. Investors call these redeemable deed states. Until that window closes, your purchase isn't final."
+          ]
+        },
+        {
+          "h": "Before you bid at either kind of sale",
+          "ol": [
+            "Read the county's own rules: deposit, registration, payment deadline and whether the sale is online or at the courthouse.",
+            "Check title: a tax sale wipes out some liens but not always others, like federal tax liens or certain government liens.",
+            "See the property: many tax sale homes are vacant, damaged or still lived in. You usually can't go inside.",
+            "Know your exit: a lien pays interest if redeemed. A deed means repairs, possible eviction and a title fix before you can resell.",
+            "Get local help: a real estate attorney or title company in that state can explain the risks for a given property."
+          ]
+        },
+        {
+          "h": "The other way in: talk to the owner first",
+          "p": [
+            "Every tax sale list is also a list of owners who are behind and may want out. Before a sale, an owner can still sell, keep their equity and walk away clean. That's often better for them than losing the house at auction, and better for you than bidding sight unseen."
+          ],
+          "ul": [
+            "Start early: the months before a sale give the owner time to decide.",
+            "Reach out with care: scrub numbers against the Do Not Call registry, and don't text or robocall without written consent.",
+            "Lead with options: explain what the list means and what choices they have. Your offer is one of them."
+          ]
+        },
+        {
+          "h": "What BAP tracks nationwide",
+          "p": [
+            "As of Dec. 21, 2026, BAP tracks more than 82,000 tax lien records and about 255,000 tax-delinquent properties across the country, from Brooklyn and Denver to Mobile, Alabama.",
+            "In Adams County, Colorado, BAP lists 2,441 properties from the county's 2026 tax lien sale list. The median amount owed is about $1,985, and the median county value is about $489,500. That's a small debt on a lot of house, which is the kind of gap that can make an owner open to a conversation."
+          ]
+        }
+      ],
+      "deals_title": "Three Adams County leads from BAP",
+      "deals_note": "Pulled from BAP on Dec. 21, 2026. Values are county values. Addresses are in the app.",
+      "equity_estimates": false,
+      "deals": [
+        {
+          "where": "Brighton: absentee owner, $597,000 county value",
+          "facts": [
+            "On the 2026 tax lien sale list for about $5,680 in unpaid taxes. The owner's tax bill goes to another address."
+          ]
+        },
+        {
+          "where": "Aurora: absentee owner, $428,000 county value",
+          "facts": [
+            "On the 2026 list for about $3,670. An owner who doesn't live there may be easier to reach by mail than at the door."
+          ]
+        },
+        {
+          "where": "Commerce City: absentee owner, $373,000 county value",
+          "facts": [
+            "On the 2026 list for about $3,040, on a home worth more than 100 times what's owed."
+          ]
+        }
+      ],
+      "footnote": "BAP is a lead tool, not financial or legal advice. Results vary, and no income is promised.",
+      "counties": [
+        "adams-county-co",
+        "boulder-county-co"
+      ],
+      "link_text": "Adams County, CO leads",
+      "related_news": [
+        "elon-musk-nvidia-billion-dollar-swings-dallas-real-estate-leads"
+      ],
+      "sources": [
+        {
+          "name": "Freddie Mac Primary Mortgage Market Survey",
+          "date": "2026-12-17",
+          "url": "https://www.freddiemac.com/pmms"
+        },
+        {
+          "name": "Boulder County Treasurer, tax lien sale questions",
+          "date": "2026-12-21",
+          "url": "https://bouldercounty.gov/property-and-land/treasurer/taxes/tax-lien-sale/frequently-asked-questions/"
+        },
+        {
+          "name": "Adams County Treasurer, tax lien sale",
+          "date": "2026-12-21",
+          "url": "https://adamscountyco.gov/our-county/elected-officials/treasurer-public-trustee/treasurer-division/tax-lien-sale/"
+        }
+      ]
+    },
+    {
+      "slug": "texas-foreclosure-auctions-january-5-2027-collin-county",
+      "status": "live",
+      "title": "Texas foreclosure auctions: what to know before the Jan. 5 sale",
+      "seo_title": "Texas Foreclosure Auctions: How First-Tuesday Sales Work (Jan. 5, 2027)",
+      "desc": "The Fed raised rates Dec. 9 and mortgage rates hit 7.23%. How Texas foreclosure auctions work before the Jan. 5 sale, plus new Collin County notices.",
+      "published": "2026-12-21",
+      "data_asof": "2026-12-21",
+      "topic": "Money headlines",
+      "intro": "On Dec. 9, 2026, the Federal Reserve voted 12–0 to raise its benchmark rate by a quarter point, to a range of 4% to 4.25%. A day later, Freddie Mac's weekly survey put the average 30-year fixed mortgage at 7.23%, up from 7.21% the week before and 6.22% a year earlier. It eased to 7.15% on Dec. 17.",
+      "sections": [
+        {
+          "h": "",
+          "p": [
+            "Higher borrowing costs make life harder for homeowners who are already behind on payments. Refinancing out of trouble costs more, and selling to a retail buyer takes longer. In Texas, that pressure shows up in one place, once a month: the first-Tuesday foreclosure sale at the county courthouse. The next one is Tuesday, Jan. 5, 2027."
+          ]
+        },
+        {
+          "h": "How a Texas foreclosure auction works",
+          "p": [
+            "Most Texas home loans use a deed of trust, so lenders can foreclose without going to court. The rules for these sales are in Section 51.002 of the Texas Property Code:"
+          ],
+          "ul": [
+            "Sale day: the first Tuesday of the month, between 10 a.m. and 4 p.m. If the first Tuesday falls on Jan. 1 or July 4, the sale moves to that Wednesday.",
+            "Place: a spot at the county courthouse picked by the commissioners court, or another public place the court names.",
+            "Start time: each sale must begin at the time in the notice or within three hours after it.",
+            "Notice: at least 21 days before the sale, the notice must be posted at the courthouse, filed with the county clerk and mailed by certified mail to the borrower.",
+            "Warning first: for a home, the servicer must first send a default notice that gives the owner at least 20 days to catch up."
+          ],
+          "p_after": [
+            "Because the day the notice goes up counts toward the 21 days and sale day does not, Tuesday, Dec. 15 was the last day a notice could be posted for the Jan. 5 sale. So the list of homes that could be sold that day is now mostly set."
+          ]
+        },
+        {
+          "h": "The window between notice and sale",
+          "p": [
+            "A posted notice is not a sale. Many listed homes never reach the auction. Owners catch up, sell, refinance or work out a deal, and lenders often postpone. That gap of three weeks or more is where most investor conversations happen.",
+            "For an owner, a fair cash offer before sale day can mean keeping whatever equity is left instead of losing it at the courthouse. For an investor, it means buying with a walkthrough and a title check instead of bidding sight unseen."
+          ]
+        },
+        {
+          "h": "If you plan to bid on sale day",
+          "ol": [
+            "Read the notice: it names the trustee, the time window and the property. Confirm the sale is still on the morning of.",
+            "Check title first: a foreclosure can wipe out junior liens, but not always property taxes or some government liens.",
+            "Bring certified funds: most trustees want payment the same day. Ask the trustee's office what they accept.",
+            "Plan for occupants: you buy as is, often without seeing inside, and may need to go through eviction.",
+            "Get help: a Texas real estate attorney or title company can explain the risks for a given property."
+          ]
+        },
+        {
+          "h": "If you'd rather talk to owners first",
+          "ul": [
+            "Start early: new notices are filed every week up to the deadline. The earlier you see one, the more time the owner has to choose.",
+            "Mail and call with care: scrub numbers against the Do Not Call registry, and don't text or robocall without written consent.",
+            "Lead with options: explain what the notice means and what choices they have. Your offer is one of them."
+          ]
+        },
+        {
+          "h": "What BAP shows for Jan. 5",
+          "p": [
+            "As of Dec. 21, 2026, BAP tracks 825 Texas homes with foreclosure notices for the Jan. 5 sale, mostly in Harris, Bexar and Collin counties. Dallas County also has 23 properties still set for its Jan. 5 tax sale.",
+            "In Collin County, BAP lists 100 homes with notices for Jan. 5. Twelve were added in the last week before the posting deadline, and 18 have owners whose tax bills go to another address. The median county-assessed value is about $370,000."
+          ]
+        }
+      ],
+      "deals_title": "Three Collin County leads from BAP",
+      "deals_note": "Pulled from BAP on Dec. 21, 2026. Values are county-assessed values. Addresses are in the app.",
+      "equity_estimates": false,
+      "deals": [
+        {
+          "where": "Frisco: absentee owner, $1.29 million assessed",
+          "facts": [
+            "Foreclosure notice posted Dec. 11 for the Jan. 5 sale. The owner's tax bill goes to a different address."
+          ]
+        },
+        {
+          "where": "Allen: absentee owner, $288,000 assessed",
+          "facts": [
+            "Notice posted Dec. 11 for Jan. 5. An owner who doesn't live there may be easier to reach by mail than at the door."
+          ]
+        },
+        {
+          "where": "Celina: absentee owner, $335,000 assessed",
+          "facts": [
+            "Notice posted Dec. 11 for Jan. 5, in one of the fastest-growing parts of North Texas."
+          ]
+        }
+      ],
+      "footnote": "BAP is a lead tool, not financial or legal advice. Results vary, and no income is promised.",
+      "counties": [
+        "dallas-county-tx",
+        "harris-county-tx"
+      ],
+      "link_text": "Texas distressed property leads",
+      "link_path": "/leads/texas/",
+      "related_news": [
+        "speed-to-lead-distressed-property-leads-fort-worth"
+      ],
+      "sources": [
+        {
+          "name": "Federal Reserve FOMC statement",
+          "date": "2026-12-09",
+          "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        },
+        {
+          "name": "Freddie Mac Primary Mortgage Market Survey",
+          "date": "2026-12-17",
+          "url": "https://www.freddiemac.com/pmms"
+        },
+        {
+          "name": "Texas Property Code § 51.002",
+          "date": "2026-12-14",
+          "url": "https://texas.public.law/statutes/tex.%20prop.%20code%20section%2051.002"
+        }
+      ]
+    },
+    {
       "slug": "speed-to-lead-distressed-property-leads-fort-worth",
       "status": "live",
       "title": "Same list, who calls first? Speed to lead on distressed properties",

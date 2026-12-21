@@ -390,6 +390,13 @@ def news_pages(feat, rows):
             inner = "".join(f"<p>{esc(x)}</p>" for x in s.get("p", []))
             if s.get("ul"):
                 inner += "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in s["ul"]) + "</ul>"
+            if s.get("ol"):
+                inner += "<ol>" + "".join(f"<li>{esc(x)}</li>" for x in s["ol"]) + "</ol>"
+            if s.get("cards"):
+                inner += '<div class="grid">' + "".join(f'<div class="card"><h3>{esc(c["h"])}</h3><ul>' + "".join(f"<li>{esc(x)}</li>" for x in c["ul"]) + "</ul></div>"
+                                                      for c in s["cards"]) + "</div>"
+            for x in s.get("p_after", []):
+                inner += f"<p>{esc(x)}</p>"
             secs.append((f"<h2>{esc(s['h'])}</h2>" if s.get("h") else "") + inner)
         asof = fmt_date(n.get("data_asof") or n["published"])
         stats_html = ""
@@ -433,8 +440,11 @@ def news_pages(feat, rows):
         watch = (f'<div class="card" style="margin-top:24px"><h3 style="margin-top:0">Watch BAP on YouTube</h3>'
                  f'<p>Short how-to videos and training on finding, calling and closing distressed-property deals.</p>'
                  f'<div class="row"><a class="btn" href="{YOUTUBE}" rel="noopener" target="_blank" data-ev="youtube">Watch on YouTube</a></div></div>')
-        inline = (f'<p>Browse <a href="/leads/{first}/">{esc(lt)}</a>, or see <a href="/leads/">distressed property leads by county</a>.</p>'
-                  if lt and first else '<p>See <a href="/leads/">distressed property leads by county</a>.</p>')
+        lp = n.get("link_path") or (f"/leads/{first}/" if first else None)
+        if lp and not re.fullmatch(r"/leads/[a-z0-9-]+/", lp):
+            die(f"news.json: bad link_path in {n['slug']}")
+        inline = (f'<p>Browse <a href="{lp}">{esc(lt)}</a>, or see <a href="/leads/">distressed property leads by county</a>.</p>'
+                  if lt and lp else '<p>See <a href="/leads/">distressed property leads by county</a>.</p>')
         kicker = f'<p class="small" style="margin:0 0 6px">{esc(n.get("topic", "News"))} · {esc(fmt_date(n["published"]))}</p>'
         body = (f'<div class="wrap hero">{bc_html}{kicker}<h1>{esc(n["title"])}</h1><p>{esc(n["intro"])}</p></div>'
                 f'<section><div class="wrap" style="max-width:760px"><div class="prose">{"".join(secs)}</div></div></section>'
