@@ -14,7 +14,7 @@ so the live site simply keeps yesterday's version.
 Hand-edited content lives in: data/features.json (tools), data/counties.json (which county pages exist),
 and the templates below. Nothing in dist/ is edited by hand.
 """
-import argparse, html, json, re, shutil, sys, time, urllib.request
+import argparse, html, json, re, shutil, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
@@ -154,6 +154,7 @@ section[id]{scroll-margin-top:64px}
 .mchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px} .mchips span{background:var(--soft);border-radius:99px;font-size:.78rem;padding:2px 10px}
 .mrows{display:grid;gap:5px} .mrows div{display:flex;justify-content:space-between;gap:10px;font-size:.92rem} .mrows span{color:var(--muted)}
 .mtoday{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.9rem} .mtoday span{color:var(--muted)}
+.wrap.hero{padding-left:18px;padding-right:18px}
 .prose h2{margin-top:26px} .prose p,.prose li{font-size:1.04rem} .prose ul{padding-left:22px}
 .statelist{columns:2 260px;column-gap:24px;margin:12px 0 0;padding:0;list-style:none} .statelist li{break-inside:avoid;padding:3px 0}
 """
@@ -231,7 +232,7 @@ def header_html():
     return ('<header><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="30" height="30">BAP</a><nav>'
             f'{GET_APP_LINK}<a href="/features/">Features</a><a href="/leads/">Leads by county</a><a href="/#pricing">Pricing</a>'
             '<a href="/cash-offer/">Sell a house</a><a href="/funding/">Funding</a><a href="/post-a-deal/">Post a deal</a></nav>'
-            f'<a class="btn ghost cta" href="{APP}/" data-ev="open_app">Sign in</a>'
+            f'<a class="btn ghost cta" href="{APP}/#signin" data-ev="sign_in">Sign in</a>'
             f'<a class="btn" href="{APP}/?utm_source=site&utm_medium=nav#demo" data-ev="try_demo">Try the demo</a></div></header>')
 
 
@@ -250,9 +251,15 @@ def page(title, desc, path, body, jsonld=None, extra_script=""):
             f'{header_html()}\n<main>\n{body}\n</main>\n{footer_html()}\n<script>\n{FOOT_SCRIPT}\n{extra_script}</script>\n</body></html>\n')
 
 
+# The free plan's limit is enforced in the database (lead_detail: 10 unlocks a month) and joining asks for no card (checked Dec 24, 2026).
+FREE_LINE = '<p class="small" style="margin-top:12px">Free plan. No card. Unlock 10 leads a month.</p>'
+COUNTY_BTN = '<a class="btn" href="/leads/#find" data-ev="find_county">See free leads in my county</a>'
+
+
 def demo_btns(utm="hero"):
-    return (f'<a class="btn" href="{APP}/?utm_source=site&utm_medium={utm}#demo" data-ev="try_demo">Try the free demo</a>'
-            f'<a class="btn ghost" href="{APP}/" data-ev="open_app">Open BAP</a>')
+    """The site's main buttons: the county picker on /leads/ first, then the demo, with the free plan in one line under them."""
+    return (f'<div class="row">{COUNTY_BTN}'
+            f'<a class="btn ghost" href="{APP}/?utm_source=site&utm_medium={utm}#demo" data-ev="try_demo">Try the free demo</a></div>{FREE_LINE}')
 
 
 # ---------------------------------------------------------------- pricing
@@ -504,7 +511,7 @@ def tool_pages(feat, v):
             body = (f'<div class="wrap hero">{bc_html}<h1>{esc(d["h1"])}</h1><p>{esc(d["intro"])}</p>'
                     f'<p><span class="tag {t["status"]}">{esc(labels[t["status"]])}</span> <span class="small">{esc(t["text"])}</span></p>'
                     f'<div class="row"><a class="btn" href="{utm}#demo" data-ev="try_demo">Try it in the free demo</a>'
-                    f'<a class="btn ghost" href="{utm}" data-ev="open_app">Open BAP</a></div></div>'
+                    f'<a class="btn ghost" href="/leads/#find" data-ev="find_county">See free leads in my county</a></div>{FREE_LINE}</div>'
                     f'<section class="soft"><div class="wrap"><h2>How it works</h2><div class="grid">{steps}</div></div></section>'
                     f'<section><div class="wrap"><div class="grid"><div class="card"><h3>Good for</h3><ul>{good}</ul></div>'
                     f'<div class="card"><h3>Keep in mind</h3><ul>{keep}</ul></div></div></div></section>'
@@ -558,7 +565,7 @@ def homepage(feat, stats, v):
                     for p in stats["plans"]]}]
     body = f'''<div class="wrap hero"><div class="herogrid"><div><h1>Find distressed properties, run the numbers, and close.</h1>
 <p>BAP is the all-in-one app for real estate investors: distress leads from county and city records, a CRM, deal analysis, contracts, and the lenders, contractors and buyers to finish the deal.</p>
-<div class="row">{demo_btns("hero")}</div>
+{demo_btns("hero")}
 <p class="small" style="margin-top:14px">Selling a house? <a href="/cash-offer/">Get a cash offer</a>. See <a href="/features/">everything BAP does</a> or read the <a href="/guides/">investing guides</a>.</p></div>{PRODUCT_MOCK}</div>
 <div class="stats">{strip}</div><p class="small" style="margin-top:8px">Counts as of {updated}.</p></div>
 <section class="soft"><div class="wrap"><h2>What BAP does</h2><div class="grid">{"".join(cards)}</div><div class="row"><a class="btn ghost" href="/features/">See every tool</a></div></div></section>
@@ -650,7 +657,7 @@ def county_pages(conf, stats, feat, v):
         top_txt = ", ".join(f"{n:,} {t}" for n, t in top)
         rank = per_state[r["state"]].index(r) + 1
         metro = f" ({esc(r['metro'])} area)" if r.get("metro") else ""
-        utm = f"{APP}/?utm_source=seo&utm_medium=organic&utm_campaign=county&utm_content={r['slug']}"
+        utm = f"{APP}/?utm_source=seo&utm_medium=organic&utm_campaign=county&utm_content={r['slug']}&county={county_param(r['state'], r['name'].rsplit(',', 1)[0])}"
         stat_cards = [f'<div class="stat"><b>{r["properties"]:,}</b><span>properties tracked</span></div>']
         for k, label, txt in SIGNALS:
             if r[k] > 0:
@@ -705,7 +712,7 @@ def county_pages(conf, stats, feat, v):
         hub_body = (f'<div class="hero"><div class="wrap">{bc_html}<h1>Distressed property leads in {esc(sn)}</h1>'
                     f'<p>BAP tracks up to {tot:,} properties across {len(lst)} {esc(sn)} counties from public county and city records. '
                     f'{esc("That includes " + sig_line + ".") if sig_line else ""} Counts as of {updated}.</p>'
-                    f'<div class="row">{demo_btns("state")}</div></div></div>'
+                    f'{demo_btns("state")}</div></div>'
                     f'<section class="soft"><div class="wrap"><h2>{esc(sn)} counties on BAP</h2><ul class="statelist" style="columns:1">{rows_html}</ul>'
                     f'<p class="small" style="margin-top:14px">Signals vary by county, and a property can carry more than one. Other {esc(sn)} counties are covered by on-demand leads. <a href="/features/">See how</a>.</p></div></section>')
         pages[slug] = page(f"{sn} distressed property leads by county · BAP",
@@ -722,14 +729,148 @@ def county_pages(conf, stats, feat, v):
         hub = f'<a href="/leads/{slugify(STATES.get(st, st))}/">{esc(STATES.get(st, st))}</a>' if len(by_state[st]) > 1 else esc(STATES.get(st, st))
         items.append(f'<div class="card"><h3>{hub}</h3><ul class="statelist">{lis}</ul></div>')
     idx_body = (f'<div class="wrap hero"><h1>Distressed property leads by county</h1><p>BAP tracks {v["properties_fmt"]} properties in {v["counties"]} counties across {v["states"]} states. '
-                f'These are the counties with the most data. Counts as of {updated}.</p><div class="row">{demo_btns("leads")}</div></div>'
+                f'Find yours, or browse the counties with the most data below. Counts as of {updated}.</p>{county_picker()}</div>'
                 f'<section class="soft"><div class="wrap"><div class="grid">{"".join(items)}</div>'
                 f'<p class="small" style="margin-top:14px">Don\'t see your county? BAP also finds on-demand pre-foreclosure, probate and tax-lien leads for any US county. <a href="/features/">See how</a>.</p></div></section>')
     bc_ld, _ = crumbs([("Home", "/"), ("Leads by county", "/leads/")])
     index = page("Distressed property leads by county · BAP",
                  f"Browse distressed property leads in {len(rows)} counties across {len({r['state'] for r in rows})} states, from public records. Free to browse.",
-                 "/leads/", idx_body, [bc_ld])
+                 "/leads/", idx_body, [bc_ld], FIND_SCRIPT)
     return pages, index, rows, hub_slugs
+
+
+# ---------------------------------------------------------------- county picker ("See free leads in my county")
+# /leads/#find: type a county, see what BAP has there, then make a free account that opens on that county.
+# leads/find.json holds every US county from data/us-counties.json (state, name, center, radius) with BAP's live counts.
+# The app reads ?county=ST|Name (index.html there, "county links") and keeps the same us-counties.json.
+
+def county_param(st, name):
+    return urllib.parse.quote(f"{st}|{name}", safe="")
+
+
+def county_key(n):
+    n = re.sub(r"\s+(city and borough|county|parish|city|borough|municipality|census area)$", "", n.strip().lower())
+    return re.sub(r"[^a-z0-9ñ]", "", re.sub(r"^saint\s", "st ", n))
+
+
+def find_data(stats, rows):
+    us = json.loads((ROOT / "data" / "us-counties.json").read_text(encoding="utf-8"))
+    is_city = lambda n: n.strip().lower().endswith(" city")
+    at = {}
+    for i, c in enumerate(us):
+        at.setdefault((c[0], county_key(c[1])), []).append(i)
+    keys = ["properties", "tax_delinquent", "pre_foreclosure", "code_violation", "vacant", "tax_sale"]
+    counts, missed = {}, []
+    for c in stats["counties"]:   # county records write one county several ways ("Virginia Beach", "Virginia Beach city"): add them up
+        hit = at.get((c["state"].strip(), county_key(c["county"])), [])
+        if len(hit) > 1:
+            hit = [i for i in hit if is_city(us[i][1]) == is_city(c["county"])] or hit
+        if not hit:
+            missed.append(f'{c["county"]}, {c["state"]}')
+            continue
+        n = counts.setdefault(hit[0], [0] * len(keys))
+        for k, key in enumerate(keys):
+            n[k] += int(c.get(key) or 0)
+    page = {}
+    for r in rows:
+        hit = at.get((r["state"], county_key(r["db_county"])), [])
+        hit = [i for i in hit if len(hit) < 2 or is_city(us[i][1]) == is_city(r["db_county"])]
+        if hit:
+            page[hit[0]] = (r["slug"], r.get("metro") or "")
+    out = []
+    for i, (st, name, lat, lng, _) in enumerate(us):
+        slug, metro = page.get(i, ("", ""))
+        out.append([st, name, round(lat, 2), round(lng, 2)] + ([counts[i]] if i in counts else [0]) + ([slug, metro] if slug else []))
+    if len(counts) < 600:
+        die(f"county picker: only {len(counts)} counties matched")
+    if missed:
+        print("county picker: no US county for", "; ".join(missed))
+    return out
+
+
+def county_picker():
+    return (f'<form class="find" id="find" role="search" onsubmit="return false"><label for="fq">Your county</label>'
+            '<input id="fq" type="text" placeholder="Like Wayne County, MI" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" '
+            'role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fl">'
+            '<div class="findlist" id="fl" role="listbox" aria-label="Counties" hidden></div></form>'
+            f'<div class="card" id="fr" role="status" hidden><h2 id="fh" style="margin:0 0 6px"></h2><p id="ft" style="margin:0"></p><div class="ql" id="fn"></div>'
+            f'<div class="row"><a class="btn" id="fgo" href="{APP}/?utm_source=site&utm_medium=county_picker" data-ev="open_app">See these leads free</a>'
+            '<a class="btn ghost" id="fmore" href="/leads/" hidden>County page</a></div><p class="small" id="fs" style="margin:12px 0 0"></p></div>'
+            f'<p class="small" style="margin-top:12px">Free plan. No card. Unlock 10 leads a month. <a href="{APP}/?utm_source=site&utm_medium=leads#demo" data-ev="try_demo">Or try the free demo</a>.</p>')
+
+
+CSS_FIND = (".find{position:relative;max-width:520px;margin-top:18px;scroll-margin-top:120px}.find label{font-weight:700;display:block;margin-bottom:6px}"
+            ".find input{width:100%;font-size:1.1rem;padding:13px 14px;border:2px solid var(--accent);border-radius:12px;background:var(--bg);color:var(--fg)}"
+            ".findlist{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;"
+            "box-shadow:0 8px 24px rgba(0,0,0,.16);max-height:300px;overflow:auto}.findlist button,.findlist p{display:block;width:100%;text-align:left;margin:0;padding:12px 14px;"
+            "border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;cursor:pointer}.findlist p{cursor:default;color:var(--muted)}"
+            ".findlist button[aria-selected=true],.findlist button:hover{background:var(--soft)}#fr{max-width:520px;margin-top:12px}#fn button{font:inherit;cursor:pointer;"
+            "border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--accent);padding:6px 12px}[hidden]{display:none!important}")
+
+FIND_SCRIPT = r"""
+(function(){
+const $=(i)=>document.getElementById(i), q=$("fq"), list=$("fl"); if(!q) return;
+const ST=__STATES__, go=new URL($("fgo").href), num=(n)=>n.toLocaleString("en-US");
+let D=null, ask=null, hits=[], at=-1;
+const load=()=>ask||(ask=fetch("/leads/find.json").then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>D=d).catch(()=>{ask=null;}));
+const norm=(t)=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\bsaint\b/g,"st").replace(/[^a-z0-9 ,]/g,"").replace(/\s+/g," ").trim();
+const label=(c)=>c[1]+", "+c[0];
+// "wayne", "wayne mi", "wayne county, michigan": take a state off the end, then match the county's name
+const NAMES=Object.entries(ST).flatMap(([k,v])=>[[v.toLowerCase(),k],[k.toLowerCase(),k]]).sort((a,b)=>b[0].length-a[0].length);
+const rank=(l)=>l.sort((a,b)=>b[0]-a[0]||b[1]-a[1]).slice(0,30).map(x=>x[2]), size=(c)=>c[4]?c[4][0]:0;
+function byName(n,ok){
+  const out=[]; if(!n) return out;
+  for(const c of D){ if(!ok(c[0])) continue; const nm=norm(c[1]), m=norm(c[6]||"");
+    const f=nm===n||nm.replace(/ (county|parish|city|borough|municipality|census area)$/,"")===n?3:nm.startsWith(n)||(m&&m.startsWith(n))?2:nm.includes(" "+n)?1:0;
+    if(f) out.push([f,size(c),c]); }
+  return out;
+}
+function match(t){
+  const n=norm(t).replace(/,/g," ").replace(/\s+/g," ").trim(), whole=NAMES.find(x=>x[0]===n);
+  let out=byName(n,()=>true);                                                    // "washington" is a county and a state: counties first
+  if(whole&&(n.length>2||!out.length)) out=out.filter(x=>x[0]===3).concat(D.filter(c=>c[0]===whole[1]).map(c=>[1,size(c),c]).filter(x=>!out.some(y=>y[0]===3&&y[2]===x[2])));
+  if(!whole&&!out.some(x=>x[0]===3)){ const s=NAMES.find(x=>n.endsWith(" "+x[0])); if(s){ const w=byName(n.slice(0,-s[0].length-1),k=>k===s[1]); if(w.length) out=w; } }
+  if(!out.length){ const w=n.split(" "), l=w.pop(); if(w.length) out=byName(w.join(" "),k=>k.toLowerCase().startsWith(l)||ST[k].toLowerCase().startsWith(l)); }   // still typing the state
+  return rank(out);
+}
+function draw(){
+  const t=q.value.trim(); at=-1;
+  if(!t){ list.hidden=true; q.setAttribute("aria-expanded","false"); return; }
+  if(!D){ list.hidden=false; list.innerHTML="<p>Loading counties\u2026</p>"; load().then(()=>{ if(D) draw(); else list.innerHTML="<p>The county list didn't load. Check your connection and type again.</p>"; }); return; }
+  hits=match(t); list.textContent="";
+  hits.forEach((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.id="fo"+i; b.setAttribute("role","option"); b.tabIndex=-1; b.textContent=label(c); b.onmousedown=(e)=>e.preventDefault(); b.onclick=()=>pick(c); list.append(b); });
+  if(!hits.length){ const p=document.createElement("p"); p.textContent="No county by that name. Check the spelling, or type the county instead of the city, like Wayne, MI."; list.append(p); }
+  list.hidden=false; q.setAttribute("aria-expanded","true"); list.scrollTop=0;
+}
+function near(c){ const r=Math.PI/180, d=(x)=>Math.hypot(x[2]-c[2],(x[3]-c[3])*Math.cos(c[2]*r)); return D.filter(x=>x!==c&&x[4]&&x[4][0]>=50&&d(x)<2.2).sort((a,b)=>d(a)-d(b)).slice(0,4); }
+function pick(c){
+  q.value=label(c); list.hidden=true; q.setAttribute("aria-expanded","false"); q.blur();
+  const n=c[4], few=!n||n[0]<10, nr=few?near(c):[], nb=$("fn"); $("fh").textContent=label(c); nb.textContent="";
+  if(n){
+    const s=[[n[1],"behind on property taxes"],[n[2],"in pre-foreclosure"],[n[3],"with code violations"],[n[4],"flagged vacant"],[n[5],"heading to a tax sale"]].filter(x=>x[0]>0).map(x=>num(x[0])+" "+x[1]);
+    $("ft").textContent=(s.length?"On BAP here: "+(s.length>1?s.slice(0,-1).join(", ")+" and "+s[s.length-1]:s[0])+".":"BAP has "+num(n[0])+(n[0]===1?" property":" properties")+" here.")+(nr.length?" That's a short list, so here are counties nearby with more:":"");
+    $("fgo").textContent="See these leads free"; $("fs").textContent="Next: make a free account, and BAP opens on "+label(c)+".";
+  } else {
+    $("ft").textContent="BAP has no county lists here yet."+(nr.length?" The closest counties with leads:":"");
+    $("fgo").textContent="Open BAP at "+c[1]; $("fs").textContent="In a free account you can count pre-foreclosure, probate and tax lien records here at no cost. Adding one to your pipeline uses credits.";
+  }
+  nr.forEach(x=>{ const b=document.createElement("button"); b.type="button"; b.textContent=label(x)+" ("+num(x[4][0])+")"; b.onclick=()=>pick(x); nb.append(b); });
+  nb.style.margin=nr.length?"12px 0 0":"0";
+  go.searchParams.set("county",c[0]+"|"+c[1]); $("fgo").href=go.toString();
+  $("fmore").hidden=!c[5]; if(c[5]) $("fmore").href="/leads/"+c[5]+"/";
+  $("fr").hidden=false; $("fr").scrollIntoView({block:"nearest",behavior:"smooth"});
+  try{gtag("event","county_pick",{county:c[0]+"|"+c[1],covered:n?1:0})}catch(e){}
+}
+q.addEventListener("focus",()=>{ load(); if(q.value) q.select(); }); q.addEventListener("input",draw);
+q.addEventListener("blur",()=>setTimeout(()=>{ list.hidden=true; q.setAttribute("aria-expanded","false"); },200));
+q.addEventListener("keydown",(e)=>{ const o=[...list.querySelectorAll("button")];
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&o.length){ e.preventDefault(); at=(at+(e.key==="ArrowDown"?1:-1)+o.length)%o.length; o.forEach((b,i)=>b.setAttribute("aria-selected",String(i===at))); o[at].scrollIntoView({block:"nearest"}); q.setAttribute("aria-activedescendant","fo"+at); }
+  else if(e.key==="Enter"){ e.preventDefault(); if(!list.hidden&&hits.length) pick(hits[Math.max(at,0)]); else load().then(()=>{ if(D&&q.value.trim()){ const h=match(q.value); h.length?pick(h[0]):draw(); } }); }
+  else if(e.key==="Escape") list.hidden=true; });
+if(location.hash==="#find"){ try{ q.focus({preventScroll:true}); }catch(e){} }
+const pre=new URLSearchParams(location.search).get("county"); if(pre) load().then(()=>{ if(!D) return; const m=pre.split("|"), h=match(m.length===2?m[1]+", "+m[0]:pre); if(h.length) pick(h[0]); });
+})();
+""".replace("__STATES__", json.dumps(STATES))
 
 
 # ---------------------------------------------------------------- static pages
@@ -825,7 +966,7 @@ def sanity(stats, v, rows):
             for bad in FORBIDDEN:
                 if bad in s:
                     die(f"forbidden number {bad} in {f.relative_to(DIST)}")
-    for name in ("index.html", "features/index.html", "leads/index.html", "og-image.png", "icon-192.png", "apple-touch-icon.png", "robots.txt", "sitemap.xml"):
+    for name in ("index.html", "features/index.html", "leads/index.html", "leads/find.json", "og-image.png", "icon-192.png", "apple-touch-icon.png", "robots.txt", "sitemap.xml"):
         if not (DIST / name).exists():
             die(f"missing output {name}")
 
@@ -849,7 +990,8 @@ def main():
     cpages, cindex, rows, hubs = county_pages(conf, stats, feat, v)
     for slug, htm in cpages.items():
         write(f"leads/{slug}/index.html", htm)
-    write("leads/index.html", cindex)
+    write("leads/index.html", cindex.replace("</style>", CSS_FIND + "</style>", 1))
+    write("leads/find.json", json.dumps(find_data(stats, rows), ensure_ascii=False, separators=(",", ":")))
     # lastmod only where it is true: pages built from the database carry the date its numbers were last refreshed;
     # hand-written pages get none (a date that changes daily on every URL teaches Google to ignore lastmod entirely)
     data_date = str(stats.get("updated_at") or date.today().isoformat())[:10]
