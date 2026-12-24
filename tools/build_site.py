@@ -18,6 +18,9 @@ import argparse, html, json, re, shutil, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pricing_page
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 YOUTUBE = "https://www.youtube.com/@baprei"  # BAP - Real Estate Investor App (checked Dec 3, 2026)
@@ -230,7 +233,7 @@ CSS_GET_APP = ("header nav a.getapp{display:inline-flex;align-items:center;gap:5
 
 def header_html():
     return ('<header><div class="wrap"><a class="logo" href="/"><img src="/icon-192.png" alt="" width="30" height="30">BAP</a><nav>'
-            f'{GET_APP_LINK}<a href="/features/">Features</a><a href="/leads/">Leads by county</a><a href="/#pricing">Pricing</a>'
+            f'{GET_APP_LINK}<a href="/features/">Features</a><a href="/leads/">Leads by county</a><a href="/pricing/">Pricing</a>'
             '<a href="/cash-offer/">Sell a house</a><a href="/funding/">Funding</a><a href="/post-a-deal/">Post a deal</a></nav>'
             f'<a class="btn ghost cta" href="{APP}/#signin" data-ev="sign_in">Sign in</a>'
             f'<a class="btn" href="{APP}/?utm_source=site&utm_medium=nav#demo" data-ev="try_demo">Try the demo</a></div></header>')
@@ -333,7 +336,7 @@ def features_page(feat, stats, v):
             f'<div class="jump">{jump}</div><div class="row">{demo_btns("features")}</div></div>' + "".join(secs) +
             f'<section class="soft"><div class="wrap"><p class="small">Features, allowances and availability may change, and some depend on your plan, location or third-party approval. Data comes from public records and third parties and may be incomplete or out of date. Estimates and AI output can be wrong. BAP does not guarantee results, deals or income. Add-ons and early-access features are offered subject to availability.</p></div></section>' +
             f'<section><div class="wrap"><h2>Ready to look around?</h2><p>The demo needs no account and nothing you do is saved or sent.</p>'
-            f'<div class="row">{demo_btns("features_foot")}<a class="btn ghost" href="/#pricing">See pricing</a></div></div></section>')
+            f'<div class="row">{demo_btns("features_foot")}<a class="btn ghost" href="/pricing/">See pricing</a></div></div></section>')
     return page("Features: every tool in BAP for real estate investors",
                 f"{n} tools in one app: distress leads from {v['counties']} counties, skip tracing, calling, mail, deal analysis, lenders, contracts, a pipeline and more.",
                 "/features/", body)
@@ -576,7 +579,7 @@ def homepage(feat, stats, v):
 <div class="card"><h3>4. Close</h3><p>Fill in a contract and e-sign it, line up funding and send the deal to buyers.</p></div>
 </div></div></section>
 <section class="soft" id="pricing"><div class="wrap"><h2>Pricing</h2><div class="grid">{pricing_cards(stats, v)}</div>
-<p class="small" style="margin-top:10px">{pricing_note(v)}</p><div class="row"><a class="btn" href="{APP}/" data-ev="open_app">Start with BAP</a></div></div></section>
+<p class="small" style="margin-top:10px">{pricing_note(v)}</p><div class="row"><a class="btn" href="{APP}/" data-ev="open_app">Start with BAP</a><a class="btn ghost" href="/pricing/">See how BAP compares</a></div></div></section>
 <section id="deal-desk"><div class="wrap"><h2>Deal desk</h2><p class="small">Have a property under contract or a deal to sell or fund? Send it over and we’ll reply within one business day.</p>
 <form onsubmit="return submitLead(this,'deal')"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="two"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
@@ -987,6 +990,7 @@ def main():
     static_pages = copy_static()
     write("index.html", homepage(feat, stats, v))
     write("features/index.html", features_page(feat, stats, v))
+    write("pricing/index.html", pricing_page.build(sys.modules[__name__], stats, v))
     cpages, cindex, rows, hubs = county_pages(conf, stats, feat, v)
     for slug, htm in cpages.items():
         write(f"leads/{slug}/index.html", htm)
@@ -1012,7 +1016,7 @@ def main():
     news_dates = {f"/news/{n['slug']}/": n.get("updated", n["published"]) for n in ndata}
     if ndata:
         news_dates["/news/"] = max(news_dates.values())
-    static = ["/features/", "/guides/"] + list(news_dates) + [f"/guides/{g['slug']}/" for g in gdata] + [f"/features/{s}/" for s in tslugs] + ["/" + p.replace("index.html", "") for p in static_pages if p != "404.html"]
+    static = ["/pricing/", "/features/", "/guides/"] + list(news_dates) + [f"/guides/{g['slug']}/" for g in gdata] + [f"/features/{s}/" for s in tslugs] + ["/" + p.replace("index.html", "") for p in static_pages if p != "404.html"]
     urls = generated + static
     lm = lambda u: f"<lastmod>{data_date}</lastmod>" if u in generated else (f"<lastmod>{news_dates[u]}</lastmod>" if u in news_dates else "")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

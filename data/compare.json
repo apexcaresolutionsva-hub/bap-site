@@ -1,0 +1,43 @@
+{
+ "_note": "The comparison chart on /pricing/. Every competitor mark was read on that company's own pages on the date below (full notes with each address: marketing/pricing-page/sources.md in the project files). Before changing a mark, open the page again and update 'checked'. BAP's own cells use {{placeholders}} filled from the live database. mark: yes, part or no. 'no' means the company says it doesn't, or doesn't list it on its own site.",
+ "checked": "2026-12-23",
+ "tools": ["BAP", "PropStream", "DealMachine", "BatchLeads"],
+ "rows": [
+  {"id": "free", "label": "Free plan, no card needed",
+   "cells": [["yes", "10 leads a month"], ["no", "7-day trial"], ["no", "$1 for 3 days"], ["no", "7-day trial"]]},
+  {"id": "price", "label": "Paid plan under $50 a month",
+   "cells": [["yes", "{{starter_price}}"], ["no", "From $99"], ["no", "From $119"], ["no", "From $119"]]},
+  {"id": "code", "label": "Code violation leads",
+   "cells": [["yes", "{{code_counties}} counties in {{code_states}} states"], ["no", "Not in its 21 lead lists"], ["no", "Not in its filter list"], ["no", "Not in its filter list"]]},
+  {"id": "esign", "label": "Contracts with e-signing built in",
+   "cells": [["yes", "In every paid plan"], ["no", "Not listed"], ["part", "Free template, no e-sign listed"], ["no", "Not listed"]]},
+  {"id": "mail", "label": "Seller mail included every month",
+   "cells": [["yes", "{{mail_min}} to {{mail_max}} pieces, by plan"], ["no", "Pay per piece"], ["no", "Pay per piece"], ["no", "Pay per piece"]]},
+  {"id": "refund", "label": "Money back in your first 7 paid days",
+   "cells": [["yes", "Full refund if you ask"], ["no", "Non-refundable"], ["no", "Non-refundable"], ["no", "No refunds"]]},
+  {"id": "cancel", "label": "Cancel online by yourself",
+   "cells": [["yes", "In the app"], ["no", "Contact support"], ["yes", "In billing settings"], ["yes", "In billing settings"]]}
+ ],
+ "notes": [
+  "An X means the company says no, or doesn't list it on its own site.",
+  "PropStream Essentials comes with a one-time $100 marketing credit that can go toward mail.",
+  "DealMachine lets you search without a plan, but owner names and property details stay locked. The $1 trial is offered to some new accounts and needs a card.",
+  "Prices are the lowest monthly plan when you pay month to month."
+ ],
+ "sources": [
+  ["PropStream pricing", "https://www.propstream.com/pricing"],
+  ["PropStream questions", "https://www.propstream.com/frequently-asked-questions-faq"],
+  ["PropStream terms", "https://signup.propstream.com/terms.jsp"],
+  ["PropStream lead lists", "https://www.propstream.com/propstream-lead-list-definitions"],
+  ["DealMachine pricing", "https://www.dealmachine.com/pricing"],
+  ["DealMachine: is it free?", "https://help.next.dealmachine.com/en/articles/13186423-is-dealmachine-free-to-use-or-is-there-cost"],
+  ["DealMachine filter list", "https://api.docs.dealmachine.com/reference/property-filters"],
+  ["DealMachine contract template", "https://www.dealmachine.com/wholesaling-contracts"],
+  ["DealMachine billing", "https://help.next.dealmachine.com/en/articles/15947975-plan-and-billing"],
+  ["DealMachine terms", "https://www.dealmachine.com/terms-of-service"],
+  ["BatchLeads pricing", "https://batchleads.io/pricing"],
+  ["BatchLeads filter list", "https://help.getbatch.co/en/articles/9787399-batchleads-filter-definitions"],
+  ["BatchLeads refunds", "https://help.getbatch.co/en/articles/9788006-is-it-possible-to-get-a-refund"],
+  ["BatchLeads canceling", "https://help.getbatch.co/en/articles/9788315-how-can-i-cancel-my-batchleads-subscription"]
+ ]
+}
