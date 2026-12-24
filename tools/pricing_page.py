@@ -20,7 +20,7 @@ CSS = """
 .cmp .yes svg{stroke:var(--ok)} .cmp .no svg{stroke:var(--err)} .cmp .part svg{stroke:var(--muted)} .cmp .n{display:block;font-size:.86rem;line-height:1.35;color:var(--muted)} .cmp .us .n{color:var(--fg);font-weight:600}
 @media (max-width:760px){.cmp,.cmp thead,.cmp tbody{display:block}.cmp tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.cmp thead td{display:none}.cmp thead th{font-size:.76rem;padding:10px 2px;overflow-wrap:normal}
 .cmp th[scope=row]{grid-column:1/-1;width:auto;padding:13px 12px 2px}.cmp td{border-top:0;padding:8px 4px 13px}.cmp tbody .us{background:transparent}.cmp .n{font-size:.76rem}}
-@media (max-width:350px){.cmp thead th{font-size:.66rem}}
+@media (max-width:440px){.cmp thead th{font-size:.68rem;letter-spacing:-.01em}} @media (max-width:350px){.cmp thead th{font-size:.58rem}}
 .extras{width:100%;border-collapse:collapse;margin-top:14px;max-width:640px} .extras th,.extras td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left} .extras td+td,.extras th+th{text-align:right;white-space:nowrap}
 .fit{display:grid;gap:10px;margin-top:14px;max-width:760px} .fit p{margin:0}
 """
